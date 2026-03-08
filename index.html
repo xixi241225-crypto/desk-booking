@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
-<title>工位预订 · VISTRA卓佳</title>
+<title>Desk Booking · VISTRA卓佳</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 
@@ -261,11 +261,11 @@ body::after{content:'';position:fixed;bottom:-30px;left:-20px;width:110px;height
 <div id="mask">
   <div class="mbox">
     <div style="font-size:32px;margin-bottom:12px;">⚠️</div>
-    <h3>确认取消预订？</h3>
+    <h3>确认取消预订？<br/><span style="font-size:13px;font-weight:500;opacity:.8">Confirm cancellation?</span></h3>
     <p id="mask-sub"></p>
     <div class="mbtns">
-      <button class="mbtn-keep" onclick="closeMask()">保留</button>
-      <button class="mbtn-del" onclick="doConfirm()">确认取消</button>
+      <button class="mbtn-keep" onclick="closeMask()">保留 / Keep</button>
+      <button class="mbtn-del" onclick="doConfirm()">Cancel Booking</button>
     </div>
   </div>
 </div>
@@ -281,35 +281,33 @@ body::after{content:'';position:fixed;bottom:-30px;left:-20px;width:110px;height
       <div class="book-option-icon">👤</div>
       <div>
         <div class="book-option-name" id="opt-self-name"></div>
-        <div class="book-option-desc">为本人预订</div>
+        <div class="book-option-desc">为本人预订 / Book for myself</div>
       </div>
     </div>
     <!-- 选项：他人 -->
     <div class="book-option" id="opt-other" onclick="selectBookOther()">
       <div class="book-option-icon">👥</div>
       <div>
-        <div class="book-option-name">为他人预订</div>
-        <div class="book-option-desc">填写被预订人姓名</div>
+        <div class="book-option-name">为他人预订 / Book for others</div>
+        <div class="book-option-desc">Enter the name of the person</div>
       </div>
     </div>
     <!-- 他人姓名输入框（点击他人后显示） -->
-    <input class="book-other-input" id="inp-other-name" type="text" placeholder="请输入被预订人姓名" maxlength="20" autocomplete="off"/>
+    <input class="book-other-input" id="inp-other-name" type="text" placeholder="被预订人姓名 / Name" maxlength="20" autocomplete="off"/>
     <!-- 确认按钮（选择后显示） -->
-    <button class="btn-book-confirm" id="btn-book-confirm" onclick="confirmBook()">确认预订</button>
-    <button class="btn-book-cancel-sheet" onclick="closeBookMask()">取消</button>
+    <button class="btn-book-confirm" id="btn-book-confirm" onclick="confirmBook()">确认预订 / Confirm</button>
+    <button class="btn-book-cancel-sheet" onclick="closeBookMask()">取消 / Cancel</button>
   </div>
 </div>
 
 <!-- 页面1：员工登录 -->
 <div id="pg-login" class="pg">
   <div class="brand-name"><span class="en">VISTRA</span><span>卓佳</span></div>
-  <div class="brand-tag">灵活工位预订系统</div>
+  <div class="brand-tag">灵活工位预订 · Desk Booking</div>
   <div class="login-card">
-    <div class="login-card-title">员工登录</div>
-    <div class="login-card-sub">输入姓名即可开始预订工位</div>
-    <label class="flabel">您的姓名</label>
-    <input class="finput" id="inp-name" type="text" placeholder="请输入您的姓名" maxlength="20" autocomplete="off"/>
-    <button class="btn-white" id="btn-login" disabled onclick="doLogin()">进入系统 →</button>
+    <label class="flabel">您的姓名 / Your Name</label>
+    <input class="finput" id="inp-name" type="text" placeholder="请输入姓名 Enter your name" maxlength="20" autocomplete="off"/>
+    <button class="btn-white" id="btn-login" disabled onclick="doLogin()">进入系统 / Enter →</button>
   </div>
 </div>
 
@@ -317,10 +315,10 @@ body::after{content:'';position:fixed;bottom:-30px;left:-20px;width:110px;height
 <div id="pg-adminlogin" class="pg">
   <button class="back-btn" onclick="goTo('login')">← 返回</button>
   <div class="pg-title">管理员登录</div>
-  <div class="pg-sub">请输入管理员密码</div>
+  <div class="pg-sub">请输入管理员密码 / Enter admin password</div>
   <label class="flabel">密码</label>
-  <input class="finput" id="inp-pwd" type="password" placeholder="输入管理员密码" autocomplete="off"/>
-  <button class="btn-white" onclick="doAdminLogin()">进入后台</button>
+  <input class="finput" id="inp-pwd" type="password" placeholder="Password" autocomplete="off"/>
+  <button class="btn-white" onclick="doAdminLogin()">进入后台 / Admin Panel</button>
 </div>
 
 <!-- 页面3：座位预订 -->
@@ -328,17 +326,17 @@ body::after{content:'';position:fixed;bottom:-30px;left:-20px;width:110px;height
   <div class="app-hd">
     <div class="hd-top">
       <div>
-        <div class="hd-brand">VISTRA 卓佳</div>
+        <div class="hd-brand">VISTRA 卓佳 · Desk Booking</div>
         <div class="hd-title">👋 <span id="hd-uname"></span></div>
       </div>
       <div class="hd-right">
-        <button class="sm-btn" onclick="reload()">刷新</button>
-        <button class="sm-btn" onclick="doLogout()">退出</button>
+        <button class="sm-btn" onclick="reload()">刷新 / Refresh</button>
+        <button class="sm-btn" onclick="doLogout()">退出 / Logout</button>
       </div>
     </div>
     <div class="tabs">
-      <button class="tab on" id="tab-book" onclick="switchTab('book')">预订工位</button>
-      <button class="tab off" id="tab-mine" onclick="switchTab('mine')">我的预订</button>
+      <button class="tab on" id="tab-book" onclick="switchTab('book')">预订工位 / Book</button>
+      <button class="tab off" id="tab-mine" onclick="switchTab('mine')">我的预订 / My Bookings</button>
     </div>
   </div>
   <div class="app-body">
@@ -363,12 +361,12 @@ body::after{content:'';position:fixed;bottom:-30px;left:-20px;width:110px;height
 <div id="pg-admin" class="pg">
   <div class="admin-hd">
     <div>
-      <div class="at">🛡️ 管理后台</div>
-      <div class="as">VISTRA卓佳 · 工位管理</div>
+      <div class="at">🛡️ 管理后台 / Admin</div>
+      <div class="as">VISTRA卓佳 · Desk Management</div>
     </div>
     <div class="admin-btns">
-      <button class="sm-btn" onclick="reload()">刷新</button>
-      <button class="sm-btn" onclick="doAdminLogout()">退出</button>
+      <button class="sm-btn" onclick="reload()">刷新 / Refresh</button>
+      <button class="sm-btn" onclick="doAdminLogout()">退出 / Logout</button>
     </div>
   </div>
   <div class="admin-body">
@@ -500,7 +498,7 @@ function doLogout() {
 }
 function doAdminLogin() {
   if(document.getElementById('inp-pwd').value !== ADMIN_PW) {
-    toast('密码错误', 'err'); return;
+    toast('密码错误 Wrong password', 'err'); return;
   }
   isAdmin = true;
   goTo('admin');
@@ -523,7 +521,7 @@ var bookMode = ''; // 'self' or 'other'
 
 function doBook(desk) {
   var day = byDate(selDate);
-  if(day[desk]) { toast('已被预订', 'err'); return; }
+  if(day[desk]) { toast('已被预订 Already booked', 'err'); return; }
   // 打开选择弹窗
   pendingDesk = desk;
   bookMode = '';
@@ -563,11 +561,11 @@ function closeBookMask() {
 }
 
 function confirmBook() {
-  if(!bookMode) { toast('请选择预订方式', 'err'); return; }
+  if(!bookMode) { toast('请先选择 Please select', 'err'); return; }
   var targetName = uname;
   if(bookMode === 'other') {
     targetName = document.getElementById('inp-other-name').value.trim();
-    if(!targetName) { toast('请输入被预订人姓名', 'err'); return; }
+    if(!targetName) { toast('请输入姓名 Enter name', 'err'); return; }
   }
   // 先保存desk再关弹窗（关弹窗会清空pendingDesk）
   var bookDesk = pendingDesk;
@@ -575,10 +573,10 @@ function confirmBook() {
   closeBookMask();
   // 执行预订
   var day = byDate(bookDate);
-  if(day[bookDesk]) { toast('已被预订', 'err'); return; }
+  if(day[bookDesk]) { toast('已被预订 Already booked', 'err'); return; }
   var all = loadData();
   for(var i = 0; i < all.length; i++) {
-    if(all[i].date === bookDate && all[i].desk === bookDesk) { toast('刚被抢占', 'err'); reload(); return; }
+    if(all[i].date === bookDate && all[i].desk === bookDesk) { toast('刚被抢占 Just taken', 'err'); reload(); return; }
   }
   var newEntry = {id:uid(), date:bookDate, desk:bookDesk, user_name:targetName, booked_by:uname};
   all.push(newEntry);
@@ -586,17 +584,17 @@ function confirmBook() {
   bookings = all.sort(function(a,b){ return a.date.localeCompare(b.date); });
   renderDates();
   renderDeskGrid();
-  toast('✅ 已为 ' + targetName + ' 预订 ' + bookDesk);
+  toast('✅ Booked for ' + targetName + ' · ' + bookDesk);
 }
 function doCancel(date, desk) {
   closeMask();
   saveData(loadData().filter(function(b){ return !(b.date===date && b.desk===desk); }));
-  reload(); toast('已取消 ' + desk, 'inf');
+  reload(); toast('已取消 Cancelled: ' + desk, 'inf');
 }
 function adminCancel(date, desk) {
   closeMask();
   saveData(loadData().filter(function(b){ return !(b.date===date && b.desk===desk); }));
-  reload(); toast('管理员已取消 ' + desk, 'inf');
+  reload(); toast('Admin cancelled: ' + desk, 'inf');
 }
 
 // ===== 渲染 =====
@@ -621,8 +619,8 @@ function renderDates() {
   document.getElementById('date-inner').innerHTML = html;
   var dm = byDate(selDate), bk = Object.keys(dm).length;
   document.getElementById('bar-date').textContent = fmtDate(selDate);
-  document.getElementById('bar-free').textContent = '● 空余 ' + (TOTAL-bk);
-  document.getElementById('bar-taken').textContent = '● 已占 ' + bk;
+  document.getElementById('bar-free').textContent = '● 空余 / Free: ' + (TOTAL-bk);
+  document.getElementById('bar-taken').textContent = '● 已占 / Taken: ' + bk;
 }
 function renderDeskGrid() {
   var dm = byDate(selDate), html = '';
@@ -630,10 +628,10 @@ function renderDeskGrid() {
     var desk = DESKS[i], booker = dm[desk], booked = !!booker, mine = booker === uname;
     var cls = mine ? 'mine' : booked ? 'taken' : 'free';
     var icon = mine ? '🟦' : booked ? '🔴' : '🪑';
-    var status = mine ? '我预订了' : booked ? '预订人：' + booker : '空闲';
+    var status = mine ? '我预订了 / Mine' : booked ? '预订人 / Booked: ' + booker : '空闲 / Available';
     var btn = '';
-    if(!booked) btn = '<button class="btn-book" onclick="doBook(\'' + desk + '\')">预订</button>';
-    else if(mine) btn = '<button class="btn-mycancel" onclick="openMask(\'' + desk + '\',\'' + selDate + '\',function(){doCancel(\'' + selDate + '\',\'' + desk + '\')})">取消</button>';
+    if(!booked) btn = '<button class="btn-book" onclick="doBook(\'' + desk + '\')">预订 / Book</button>';
+    else if(mine) btn = '<button class="btn-mycancel" onclick="openMask(\'' + desk + '\',\'' + selDate + '\',function(){doCancel(\'' + selDate + '\',\'' + desk + '\')})">取消 / Cancel</button>';
     html += '<div class="dcard ' + cls + '"><div class="dcard-l"><div class="dicon ' + cls + '">' + icon + '</div>'
       + '<div><div class="dname">' + desk + '</div><div class="dstatus ' + cls + '">' + status + '</div></div></div>' + btn + '</div>';
   }
@@ -645,14 +643,14 @@ function renderMine() {
   for(var i = 0; i < bookings.length; i++) { if(bookings[i].user_name === uname) mine.push(bookings[i]); }
   var el = document.getElementById('my-list');
   if(!mine.length) {
-    el.innerHTML = '<div class="empty"><div class="empty-ic">📋</div><div class="empty-tx">暂无预订记录</div><button class="btn-goto" onclick="switchTab(\'book\')">去预订工位</button></div>';
+    el.innerHTML = '<div class="empty"><div class="empty-ic">📋</div><div class="empty-tx">暂无预订 / No bookings yet</div><button class="btn-goto" onclick="switchTab(\'book\')">去预订 / Book a Desk</button></div>';
     return;
   }
-  html = '<div class="blist-hd">我的预订（' + mine.length + '）</div>';
+  html = '<div class="blist-hd">我的预订 / My Bookings (' + mine.length + '）</div>';
   for(var i = 0; i < mine.length; i++) {
     var b = mine[i], past = b.date < t, isT = b.date === t;
-    var badge = past ? '（已过期）' : isT ? ' · 今天' : '';
-    var cb = !past ? '<button class="btn-bcancel" onclick="openMask(\'' + b.desk + '\',\'' + b.date + '\',function(){doCancel(\'' + b.date + '\',\'' + b.desk + '\')})">取消</button>' : '';
+    var badge = past ? '（已过期 Expired）' : isT ? ' · 今天 Today' : '';
+    var cb = !past ? '<button class="btn-bcancel" onclick="openMask(\'' + b.desk + '\',\'' + b.date + '\',function(){doCancel(\'' + b.date + '\',\'' + b.desk + '\')})">取消 / Cancel</button>' : '';
     html += '<div class="bitem' + (past?' past':'') + '"><div class="bicon ' + (past?'old':'act') + '">' + (past?'📁':'🪑') + '</div>'
       + '<div style="flex:1;min-width:0;"><div class="bdesk">' + b.desk + '</div><div class="bdate">' + fmtDate(b.date) + badge + '</div></div>' + cb + '</div>';
   }
@@ -662,21 +660,21 @@ function renderAdmin() {
   bookings = loadData().sort(function(a,b){ return a.date.localeCompare(b.date)||a.desk.localeCompare(b.desk); });
   var t = getToday(), td = byDate(t), html = '';
   var stats = [
-    {lbl:'总预订数', v:bookings.length, c:'#7ec8ff'},
-    {lbl:'今日预订', v:Object.keys(td).length, c:'#ffb3b3'},
-    {lbl:'今日空余', v:TOTAL-Object.keys(td).length, c:'#7ee8b0'}
+    {lbl:'Total Bookings', v:bookings.length, c:'#7ec8ff'},
+    {lbl:'Today Booked', v:Object.keys(td).length, c:'#ffb3b3'},
+    {lbl:'Today Free', v:TOTAL-Object.keys(td).length, c:'#7ee8b0'}
   ];
   for(var i = 0; i < stats.length; i++) {
     html += '<div class="scard"><div class="snum" style="color:' + stats[i].c + '">' + stats[i].v + '</div><div class="slbl">' + stats[i].lbl + '</div></div>';
   }
   document.getElementById('sgrid').innerHTML = html;
-  document.getElementById('abox-hd').textContent = '所有预订记录（' + bookings.length + '）';
-  if(!bookings.length) { document.getElementById('alist').innerHTML = '<div class="aempty">暂无预订</div>'; return; }
+  document.getElementById('abox-hd').textContent = 'All Bookings (' + bookings.length + '）';
+  if(!bookings.length) { document.getElementById('alist').innerHTML = '<div class="aempty">No bookings yet</div>'; return; }
   html = '';
   for(var i = 0; i < bookings.length; i++) {
     var b = bookings[i];
     html += '<div class="aitem"><div class="aavatar">👤</div><div style="flex:1;min-width:0;"><div class="auser">' + b.user_name + '</div><div class="ainfo">' + b.desk + ' · ' + fmtDate(b.date) + '</div></div>'
-      + '<button class="btn-adel" onclick="openMask(\'' + b.desk + '\',\'' + b.date + '\',function(){adminCancel(\'' + b.date + '\',\'' + b.desk + '\')})">取消</button></div>';
+      + '<button class="btn-adel" onclick="openMask(\'' + b.desk + '\',\'' + b.date + '\',function(){adminCancel(\'' + b.date + '\',\'' + b.desk + '\')})"> Cancel</button></div>';
   }
   document.getElementById('alist').innerHTML = html;
 }
