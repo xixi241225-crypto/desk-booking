@@ -8,42 +8,29 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 
 body{
-  background: #0a18a3;
-  background: linear-gradient(160deg, #0d1fd4 0%, #0a18a3 40%, #060f7a 100%);
-  color:#fff;
   font-family:'PingFang SC','Microsoft YaHei',sans-serif;
+  background:linear-gradient(160deg,#0d1fd4 0%,#0a18a3 40%,#060f7a 100%);
   min-height:100vh;
+  color:#fff;
 }
 
-/* 装饰斜杠 — 右上角 */
-body::before{
-  content:'';
-  position:fixed;top:-40px;right:-20px;
-  width:130px;height:200px;
+/* ===== 装饰斜杠 ===== */
+body::before{content:'';position:fixed;top:-40px;right:-20px;width:130px;height:200px;
   background:linear-gradient(135deg,rgba(100,180,255,.55),rgba(100,180,255,.15));
-  clip-path:polygon(38% 0%,100% 0%,62% 100%,0% 100%);
-  pointer-events:none;z-index:0;
-}
-/* 装饰斜杠 — 左下角 */
-body::after{
-  content:'';
-  position:fixed;bottom:-30px;left:-20px;
-  width:110px;height:160px;
+  clip-path:polygon(38% 0%,100% 0%,62% 100%,0% 100%);pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;bottom:-30px;left:-20px;width:110px;height:160px;
   background:linear-gradient(135deg,rgba(100,180,255,.45),rgba(100,180,255,.1));
-  clip-path:polygon(38% 0%,100% 0%,62% 100%,0% 100%);
-  pointer-events:none;z-index:0;
-}
+  clip-path:polygon(38% 0%,100% 0%,62% 100%,0% 100%);pointer-events:none;z-index:0;}
 
-/* ===== 页面切换 ===== */
-.pg{display:none;position:relative;z-index:1;}
-.pg.on{display:block;}
+/* ===== 页面 — 全部默认隐藏，JS控制 ===== */
+.pg{display:none;min-height:100vh;position:relative;z-index:1;}
 
 /* ===== Toast ===== */
 #toast{
   position:fixed;top:52px;left:50%;transform:translateX(-50%) translateY(-8px);
   padding:10px 24px;border-radius:40px;font-size:14px;font-weight:700;
-  color:#fff;white-space:nowrap;z-index:9999;
-  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;
+  color:#fff;white-space:nowrap;z-index:9999;opacity:0;
+  transition:opacity .25s,transform .25s;pointer-events:none;
   box-shadow:0 4px 20px rgba(0,0,0,.3);
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
@@ -52,212 +39,219 @@ body::after{
 #toast.inf{background:rgba(99,102,241,.95);}
 
 /* ===== 弹窗 ===== */
-#mask{position:fixed;inset:0;background:rgba(4,10,80,.8);z-index:9998;display:none;align-items:center;justify-content:center;padding:28px;backdrop-filter:blur(4px);}
+#mask{position:fixed;inset:0;background:rgba(4,10,80,.8);z-index:9998;
+  display:none;align-items:center;justify-content:center;padding:28px;
+  backdrop-filter:blur(4px);}
 #mask.on{display:flex;}
-.mbox{
-  background:linear-gradient(160deg,#1232cc,#0c1fa8);
-  border:1px solid rgba(100,160,255,.35);
+.mbox{background:linear-gradient(160deg,#1232cc,#0c1fa8);border:1px solid rgba(100,160,255,.35);
   border-radius:20px;padding:36px 24px;width:100%;max-width:300px;text-align:center;
-  box-shadow:0 20px 60px rgba(0,0,20,.5);
-}
-.mbox h3{font-size:17px;font-weight:800;margin-bottom:8px;color:#fff;}
+  box-shadow:0 20px 60px rgba(0,0,20,.5);}
+.mbox h3{font-size:17px;font-weight:800;margin-bottom:8px;}
 .mbox p{color:rgba(255,255,255,.6);font-size:13px;margin-bottom:28px;}
 .mbtns{display:flex;gap:12px;justify-content:center;}
-.mbtn-keep{padding:11px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.7);font-size:15px;cursor:pointer;font-family:inherit;}
-.mbtn-del{padding:11px 22px;border-radius:12px;border:none;background:#ef4444;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
+.mbtn-keep{padding:11px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:rgba(255,255,255,.7);font-size:15px;cursor:pointer;font-family:inherit;}
+.mbtn-del{padding:11px 22px;border-radius:12px;border:none;background:#ef4444;
+  color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
 
 /* ===== 登录页 ===== */
-#pg-login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 28px;}
-
-.brand-logo{text-align:center;margin-bottom:48px;}
-.brand-name{
-  font-size:28px;font-weight:900;letter-spacing:1px;color:#fff;
-  display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;
+#pg-login{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:48px 28px;
 }
+.brand-name{font-size:28px;font-weight:900;display:flex;align-items:center;
+  justify-content:center;gap:10px;margin-bottom:10px;}
 .brand-name .en{font-style:italic;color:#7ec8ff;}
-.brand-name .cn{color:#fff;}
-.brand-tag{
-  display:inline-block;
-  font-size:13px;color:rgba(255,255,255,.65);
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:20px;padding:4px 16px;letter-spacing:.5px;
-}
-
-.login-card{
-  width:100%;max-width:360px;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:24px;padding:32px 24px;
-  backdrop-filter:blur(10px);
-}
-.login-card-title{font-size:20px;font-weight:800;margin-bottom:6px;color:#fff;}
+.brand-tag{display:inline-block;font-size:13px;color:rgba(255,255,255,.6);
+  border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 16px;
+  letter-spacing:.5px;margin-bottom:48px;}
+.login-card{width:100%;max-width:360px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:32px 24px;
+  backdrop-filter:blur(10px);}
+.login-card-title{font-size:20px;font-weight:800;margin-bottom:6px;}
 .login-card-sub{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:28px;}
-
-.flabel{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-bottom:8px;letter-spacing:.4px;}
-.finput{
-  width:100%;padding:15px 16px;border-radius:14px;
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.08);
-  color:#fff;font-size:17px;outline:none;font-family:inherit;
-  margin-bottom:16px;transition:border-color .2s,background .2s;
-}
+.flabel{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-bottom:8px;}
+.finput{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);color:#fff;font-size:17px;outline:none;font-family:inherit;
+  margin-bottom:16px;transition:border-color .2s,background .2s;}
 .finput:focus{border-color:rgba(126,200,255,.7);background:rgba(255,255,255,.12);}
 .finput::placeholder{color:rgba(255,255,255,.25);}
-
-.btn-enter{
-  width:100%;padding:16px;border-radius:14px;border:none;
-  font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;
-  background:#fff;color:#0a18a3;
-  transition:opacity .15s,transform .1s;
-  letter-spacing:.5px;
-}
-.btn-enter:disabled{background:rgba(255,255,255,.15);color:rgba(255,255,255,.3);cursor:not-allowed;}
-.btn-enter:not(:disabled):active{opacity:.88;transform:scale(.98);}
-
+.btn-white{width:100%;padding:16px;border-radius:14px;border:none;font-size:17px;
+  font-weight:800;cursor:pointer;font-family:inherit;background:#fff;color:#0a18a3;
+  letter-spacing:.5px;transition:opacity .15s;}
+.btn-white:disabled{background:rgba(255,255,255,.15);color:rgba(255,255,255,.3);cursor:not-allowed;}
+.btn-white:not(:disabled):active{opacity:.88;}
 .admin-link{text-align:center;margin-top:20px;}
-.admin-link button{background:transparent;border:none;color:rgba(255,255,255,.3);font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline;}
+.admin-link button{background:transparent;border:none;color:rgba(255,255,255,.3);
+  font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline;}
 
 /* ===== 管理员登录 ===== */
-#pg-adminlogin{min-height:100vh;display:flex;flex-direction:column;padding:64px 28px 40px;}
-.back-btn{background:transparent;border:none;color:rgba(255,255,255,.6);font-size:14px;cursor:pointer;font-family:inherit;margin-bottom:36px;padding:0;text-align:left;}
-.pg-title{font-size:24px;font-weight:900;margin-bottom:4px;color:#fff;}
+#pg-adminlogin{padding:64px 28px 40px;}
+.back-btn{background:transparent;border:none;color:rgba(255,255,255,.6);font-size:14px;
+  cursor:pointer;font-family:inherit;margin-bottom:36px;padding:0;display:block;}
+.pg-title{font-size:24px;font-weight:900;margin-bottom:4px;}
 .pg-sub{color:rgba(255,255,255,.45);font-size:13px;margin-bottom:28px;}
-.btn-white{
-  width:100%;padding:16px;border-radius:14px;border:none;
-  background:#fff;color:#0a18a3;font-size:17px;font-weight:800;
-  cursor:pointer;font-family:inherit;letter-spacing:.5px;
-}
 
 /* ===== 主应用 ===== */
-#pg-app{min-height:100vh;padding-bottom:32px;}
-
-.app-hd{
-  position:sticky;top:0;z-index:100;
-  background:rgba(10,24,163,.88);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(255,255,255,.1);
-  padding:14px 18px 0;
-}
+#pg-app{padding-bottom:32px;display:none;}
+.app-hd{position:sticky;top:0;z-index:100;background:rgba(10,24,163,.92);
+  backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1);padding:14px 18px 0;}
 .hd-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.hd-brand{font-size:11px;color:rgba(255,255,255,.45);font-style:italic;letter-spacing:.5px;}
-.hd-title{font-size:19px;font-weight:900;color:#fff;}
+.hd-brand{font-size:11px;color:rgba(255,255,255,.45);font-style:italic;}
+.hd-title{font-size:19px;font-weight:900;}
 .hd-right{display:flex;gap:8px;}
-.sm-btn{
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
-  color:rgba(255,255,255,.75);padding:7px 13px;border-radius:9px;
-  cursor:pointer;font-size:13px;font-family:inherit;
-}
-
+.sm-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.8);padding:7px 13px;border-radius:9px;cursor:pointer;
+  font-size:13px;font-family:inherit;}
 .tabs{display:flex;gap:4px;}
-.tab{padding:9px 20px;border-radius:16px 16px 0 0;border:none;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500;transition:all .15s;}
+.tab{padding:9px 20px;border-radius:16px 16px 0 0;border:none;cursor:pointer;
+  font-size:14px;font-family:inherit;font-weight:500;}
 .tab.on{background:#fff;color:#0a18a3;font-weight:800;}
 .tab.off{background:transparent;color:rgba(255,255,255,.45);}
-
 .app-body{padding:18px 16px;}
 
-/* 日期条 */
 .date-strip{overflow-x:auto;margin-bottom:16px;}
 .date-strip::-webkit-scrollbar{display:none;}
 .date-inner{display:flex;gap:8px;padding-bottom:2px;width:max-content;}
-.dc{
-  padding:10px 12px;border-radius:13px;border:none;cursor:pointer;
-  min-width:58px;text-align:center;font-family:inherit;transition:all .15s;
-}
+.dc{padding:10px 12px;border-radius:13px;border:none;cursor:pointer;
+  min-width:58px;text-align:center;font-family:inherit;}
 .dc.sel{background:#fff;color:#0a18a3;}
-.dc.unsel{background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);outline:1px solid rgba(255,255,255,.12);}
+.dc.unsel{background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);
+  outline:1px solid rgba(255,255,255,.12);}
 .dc-lbl{font-size:10px;font-weight:700;opacity:.8;}
 .dc-num{font-size:20px;font-weight:900;line-height:1.2;}
 .dc-free{font-size:10px;margin-top:2px;opacity:.7;}
 
-/* 日期摘要 */
-.day-bar{
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:14px;padding:13px 17px;margin-bottom:18px;
-}
-.day-bar-date{font-size:15px;font-weight:700;color:#fff;}
+.day-bar{display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:13px 17px;margin-bottom:18px;}
+.day-bar-date{font-size:15px;font-weight:700;}
 .day-bar-stats{display:flex;gap:14px;font-size:13px;}
 .s-free{color:#7ec8ff;}
 .s-taken{color:#ffb3b3;}
 
-/* 工位网格 */
 .desk-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
-.dcard{
-  border-radius:16px;padding:16px 14px;
-  display:flex;align-items:center;justify-content:space-between;
-  border:1px solid transparent;transition:all .15s;
-}
+.dcard{border-radius:16px;padding:16px 14px;display:flex;align-items:center;
+  justify-content:space-between;border:1px solid transparent;}
 .dcard.free{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);}
 .dcard.mine{background:rgba(126,200,255,.12);border-color:rgba(126,200,255,.5);}
 .dcard.taken{background:rgba(255,100,100,.07);border-color:rgba(255,100,100,.2);}
-
 .dcard-l{display:flex;align-items:center;gap:10px;}
-.dicon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.dicon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:17px;flex-shrink:0;}
 .dicon.free{background:rgba(255,255,255,.08);}
 .dicon.mine{background:rgba(126,200,255,.18);}
 .dicon.taken{background:rgba(255,100,100,.12);}
-.dname{font-weight:700;font-size:14px;color:#fff;}
+.dname{font-weight:700;font-size:14px;}
 .dstatus{font-size:11px;margin-top:2px;}
 .dstatus.free{color:rgba(255,255,255,.35);}
 .dstatus.mine{color:#7ec8ff;}
 .dstatus.taken{color:rgba(255,150,150,.8);}
+.btn-book{background:#fff;border:none;color:#0a18a3;padding:7px 12px;border-radius:8px;
+  font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;flex-shrink:0;}
+.btn-mycancel{background:transparent;border:1px solid rgba(255,100,100,.4);color:#ffaaaa;
+  padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;flex-shrink:0;}
 
-.btn-book{
-  background:#fff;border:none;color:#0a18a3;
-  padding:7px 12px;border-radius:8px;font-weight:800;
-  font-size:13px;cursor:pointer;font-family:inherit;flex-shrink:0;
-}
-.btn-book:active{opacity:.85;}
-.btn-mycancel{
-  background:transparent;border:1px solid rgba(255,100,100,.4);
-  color:#ffaaaa;padding:6px 10px;border-radius:8px;
-  font-size:12px;cursor:pointer;font-family:inherit;flex-shrink:0;
-}
-
-/* 我的预订 */
-.blist{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;}
-.blist-hd{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:700;color:rgba(255,255,255,.5);}
-.bitem{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.06);}
+.blist{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;overflow:hidden;}
+.blist-hd{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.5);}
+.bitem{display:flex;align-items:center;padding:15px 18px;
+  border-bottom:1px solid rgba(255,255,255,.06);}
 .bitem:last-child{border-bottom:none;}
 .bitem.past{opacity:.4;}
-.bicon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;margin-right:13px;}
+.bicon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:19px;flex-shrink:0;margin-right:13px;}
 .bicon.act{background:rgba(126,200,255,.15);}
 .bicon.old{background:rgba(255,255,255,.06);}
-.bdesk{font-weight:700;font-size:15px;color:#fff;}
+.bdesk{font-weight:700;font-size:15px;}
 .bdate{color:rgba(255,255,255,.45);font-size:12px;margin-top:3px;}
-.btn-bcancel{margin-left:auto;flex-shrink:0;background:transparent;border:1px solid rgba(255,100,100,.35);color:#ffaaaa;padding:6px 13px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;}
+.btn-bcancel{margin-left:auto;flex-shrink:0;background:transparent;
+  border:1px solid rgba(255,100,100,.35);color:#ffaaaa;padding:6px 13px;
+  border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;}
 .empty{padding:60px 20px;text-align:center;}
 .empty-ic{font-size:44px;margin-bottom:12px;}
 .empty-tx{color:rgba(255,255,255,.4);font-size:14px;margin-bottom:20px;}
-.btn-goto{background:#fff;border:none;color:#0a18a3;padding:12px 28px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;}
+.btn-goto{background:#fff;border:none;color:#0a18a3;padding:12px 28px;
+  border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;}
 
 /* ===== 管理员面板 ===== */
-#pg-admin{min-height:100vh;padding-bottom:32px;}
-.admin-hd{
-  position:sticky;top:0;z-index:100;
-  background:rgba(10,24,163,.88);backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(255,255,255,.1);
-  padding:16px 18px 14px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.at{font-size:19px;font-weight:900;color:#fff;}
+#pg-admin{display:none;padding-bottom:32px;}
+.admin-hd{position:sticky;top:0;z-index:100;background:rgba(10,24,163,.92);
+  backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1);
+  padding:16px 18px 14px;display:flex;align-items:center;justify-content:space-between;}
+.at{font-size:19px;font-weight:900;}
 .as{color:rgba(255,255,255,.45);font-size:13px;margin-top:2px;}
 .admin-btns{display:flex;gap:8px;}
 .admin-body{padding:18px 16px;}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
-.scard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 10px;text-align:center;}
-.snum{font-size:28px;font-weight:900;color:#fff;}
+.scard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:16px 10px;text-align:center;}
+.snum{font-size:28px;font-weight:900;}
 .slbl{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px;}
-.abox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;}
-.abox-hd{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:700;color:rgba(255,255,255,.5);}
-.aitem{display:flex;align-items:center;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.05);}
+.abox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;overflow:hidden;}
+.abox-hd{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.5);}
+.aitem{display:flex;align-items:center;padding:13px 18px;
+  border-bottom:1px solid rgba(255,255,255,.05);}
 .aitem:last-child{border-bottom:none;}
-.aavatar{width:34px;height:34px;border-radius:9px;background:rgba(126,200,255,.15);display:flex;align-items:center;justify-content:center;font-size:15px;margin-right:11px;flex-shrink:0;}
-.auser{font-weight:700;font-size:14px;color:#fff;}
+.aavatar{width:34px;height:34px;border-radius:9px;background:rgba(126,200,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  margin-right:11px;flex-shrink:0;}
+.auser{font-weight:700;font-size:14px;}
 .ainfo{color:rgba(255,255,255,.4);font-size:12px;margin-top:2px;}
-.btn-adel{margin-left:auto;flex-shrink:0;background:transparent;border:1px solid rgba(255,100,100,.35);color:#ffaaaa;padding:5px 11px;border-radius:6px;font-size:13px;cursor:pointer;font-family:inherit;}
+.btn-adel{margin-left:auto;flex-shrink:0;background:transparent;
+  border:1px solid rgba(255,100,100,.35);color:#ffaaaa;padding:5px 11px;
+  border-radius:6px;font-size:13px;cursor:pointer;font-family:inherit;}
 .aempty{padding:40px;text-align:center;color:rgba(255,255,255,.25);font-size:14px;}
+
+/* ===== 预订选择弹窗 ===== */
+#book-mask{position:fixed;inset:0;background:rgba(4,10,80,.85);z-index:9997;
+  display:none;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(4px);}
+#book-mask.on{display:flex;}
+.book-sheet{
+  background:linear-gradient(175deg,#1535d8,#0b1eb0);
+  border:1px solid rgba(126,200,255,.25);
+  border-radius:24px 24px 0 0;
+  padding:28px 24px 40px;
+  width:100%;max-width:480px;
+}
+.book-sheet-title{font-size:17px;font-weight:800;margin-bottom:4px;text-align:center;}
+.book-sheet-sub{font-size:13px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:24px;}
+.book-option{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:16px 18px;margin-bottom:12px;cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.book-option:active{background:rgba(255,255,255,.14);}
+.book-option-icon{font-size:26px;flex-shrink:0;}
+.book-option-name{font-weight:700;font-size:15px;}
+.book-option-desc{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;}
+.book-other-input{
+  width:100%;padding:14px 16px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);
+  color:#fff;font-size:16px;outline:none;font-family:inherit;
+  margin-bottom:14px;display:none;
+  transition:border-color .2s;
+}
+.book-other-input.show{display:block;}
+.book-other-input::placeholder{color:rgba(255,255,255,.3);}
+.book-other-input:focus{border-color:rgba(126,200,255,.7);}
+.btn-book-confirm{
+  width:100%;padding:15px;border-radius:14px;border:none;
+  background:#fff;color:#0a18a3;font-size:17px;font-weight:800;
+  cursor:pointer;font-family:inherit;display:none;
+}
+.btn-book-confirm.show{display:block;}
+.btn-book-cancel-sheet{
+  width:100%;padding:12px;border-radius:14px;border:none;
+  background:transparent;color:rgba(255,255,255,.4);font-size:15px;
+  cursor:pointer;font-family:inherit;margin-top:8px;
+}
 </style>
 </head>
 <body>
@@ -276,45 +270,65 @@ body::after{
   </div>
 </div>
 
-<!-- ========== 登录页 ========== -->
-<div id="pg-login" class="pg on">
-  <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 28px;">
-    <div class="brand-logo">
-      <div class="brand-name">
-        <span class="en">VISTRA</span>
-        <span class="cn">卓佳</span>
+
+<!-- 预订选择弹窗 -->
+<div id="book-mask">
+  <div class="book-sheet">
+    <div class="book-sheet-title" id="book-sheet-desk"></div>
+    <div class="book-sheet-sub" id="book-sheet-date"></div>
+    <!-- 选项：本人 -->
+    <div class="book-option" id="opt-self" onclick="selectBookSelf()">
+      <div class="book-option-icon">👤</div>
+      <div>
+        <div class="book-option-name" id="opt-self-name"></div>
+        <div class="book-option-desc">为本人预订</div>
       </div>
-      <div class="brand-tag">灵活工位预订系统</div>
     </div>
-    <div class="login-card">
-      <div class="login-card-title">员工登录</div>
-      <div class="login-card-sub">输入姓名即可开始预订工位</div>
-      <label class="flabel">您的姓名</label>
-      <input class="finput" id="inp-name" type="text" placeholder="请输入您的姓名" maxlength="20" autocomplete="off"/>
-      <button class="btn-enter" id="btn-login" disabled onclick="doLogin()">进入系统 →</button>
+    <!-- 选项：他人 -->
+    <div class="book-option" id="opt-other" onclick="selectBookOther()">
+      <div class="book-option-icon">👥</div>
+      <div>
+        <div class="book-option-name">为他人预订</div>
+        <div class="book-option-desc">填写被预订人姓名</div>
+      </div>
     </div>
-    <div class="admin-link"><button onclick="show('adminlogin')">管理员入口</button></div>
+    <!-- 他人姓名输入框（点击他人后显示） -->
+    <input class="book-other-input" id="inp-other-name" type="text" placeholder="请输入被预订人姓名" maxlength="20" autocomplete="off"/>
+    <!-- 确认按钮（选择后显示） -->
+    <button class="btn-book-confirm" id="btn-book-confirm" onclick="confirmBook()">确认预订</button>
+    <button class="btn-book-cancel-sheet" onclick="closeBookMask()">取消</button>
   </div>
 </div>
 
-<!-- ========== 管理员登录 ========== -->
+<!-- 页面1：员工登录 -->
+<div id="pg-login" class="pg">
+  <div class="brand-name"><span class="en">VISTRA</span><span>卓佳</span></div>
+  <div class="brand-tag">灵活工位预订系统</div>
+  <div class="login-card">
+    <div class="login-card-title">员工登录</div>
+    <div class="login-card-sub">输入姓名即可开始预订工位</div>
+    <label class="flabel">您的姓名</label>
+    <input class="finput" id="inp-name" type="text" placeholder="请输入您的姓名" maxlength="20" autocomplete="off"/>
+    <button class="btn-white" id="btn-login" disabled onclick="doLogin()">进入系统 →</button>
+  </div>
+</div>
+
+<!-- 页面2：管理员登录 -->
 <div id="pg-adminlogin" class="pg">
-  <div style="min-height:100vh;display:flex;flex-direction:column;padding:64px 28px 40px;">
-    <button class="back-btn" onclick="show('login')">← 返回</button>
-    <div class="pg-title">管理员登录</div>
-    <div class="pg-sub">默认密码：admin123</div>
-    <label class="flabel">密码</label>
-    <input class="finput" id="inp-pwd" type="password" placeholder="输入管理员密码" autocomplete="off"/>
-    <button class="btn-white" onclick="doAdminLogin()">进入后台</button>
-  </div>
+  <button class="back-btn" onclick="goTo('login')">← 返回</button>
+  <div class="pg-title">管理员登录</div>
+  <div class="pg-sub">请输入管理员密码</div>
+  <label class="flabel">密码</label>
+  <input class="finput" id="inp-pwd" type="password" placeholder="输入管理员密码" autocomplete="off"/>
+  <button class="btn-white" onclick="doAdminLogin()">进入后台</button>
 </div>
 
-<!-- ========== 主应用 ========== -->
+<!-- 页面3：座位预订 -->
 <div id="pg-app" class="pg">
   <div class="app-hd">
     <div class="hd-top">
       <div>
-        <div class="hd-brand">VISTRA 卓佳 · 工位预订</div>
+        <div class="hd-brand">VISTRA 卓佳</div>
         <div class="hd-title">👋 <span id="hd-uname"></span></div>
       </div>
       <div class="hd-right">
@@ -345,7 +359,7 @@ body::after{
   </div>
 </div>
 
-<!-- ========== 管理员面板 ========== -->
+<!-- 页面4：管理员面板 -->
 <div id="pg-admin" class="pg">
   <div class="admin-hd">
     <div>
@@ -367,175 +381,318 @@ body::after{
 </div>
 
 <script>
-var TOTAL=10,DESKS=[],ADMIN_PW='admin123',SK='deskbk1';
-for(var i=0;i<TOTAL;i++) DESKS.push('工位 '+('0'+(i+1)).slice(-2));
+// ===== 配置 =====
+var TOTAL = 10;
+var DESKS = [];
+for(var i = 0; i < TOTAL; i++) DESKS.push('工位 ' + ('0'+(i+1)).slice(-2));
+var ADMIN_PW = '6061822';
+var SK = 'deskbk1';
 
-var uname='',isAdmin=false,bookings=[],selDate=today(),onConfirm=null,curTab='book';
+// ===== 状态 =====
+var uname = '';
+var isAdmin = false;
+var bookings = [];
+var selDate = '';
+var onConfirm = null;
+var curTab = 'book';
 
-function today(){return new Date().toISOString().slice(0,10);}
-function fmtDate(s){var d=new Date(s+'T00:00:00');return d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});}
-function next14(){var a=[];for(var i=0;i<14;i++){var d=new Date();d.setDate(d.getDate()+i);a.push(d.toISOString().slice(0,10));}return a;}
-function byDate(date){var m={};for(var i=0;i<bookings.length;i++){var b=bookings[i];if(b.date===date)m[b.desk]=b.user_name;}return m;}
-function uid(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
-function loadData(){try{return JSON.parse(localStorage.getItem(SK)||'[]');}catch(e){return[];}}
-function saveData(d){localStorage.setItem(SK,JSON.stringify(d));}
+// ===== 工具 =====
+function getToday() {
+  return new Date().toISOString().slice(0,10);
+}
+function fmtDate(s) {
+  var d = new Date(s + 'T00:00:00');
+  return d.toLocaleDateString('zh-CN', {month:'long', day:'numeric', weekday:'short'});
+}
+function next14() {
+  var a = [];
+  for(var i = 0; i < 14; i++) {
+    var d = new Date();
+    d.setDate(d.getDate() + i);
+    a.push(d.toISOString().slice(0,10));
+  }
+  return a;
+}
+function byDate(date) {
+  var m = {};
+  for(var i = 0; i < bookings.length; i++) {
+    if(bookings[i].date === date) m[bookings[i].desk] = bookings[i].user_name;
+  }
+  return m;
+}
+function uid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
 
+// ===== 本地存储 =====
+function loadData() { try { return JSON.parse(localStorage.getItem(SK)||'[]'); } catch(e) { return []; } }
+function saveData(d) { localStorage.setItem(SK, JSON.stringify(d)); }
+
+// ===== 页面切换 =====
+var PAGE_IDS = ['pg-login', 'pg-adminlogin', 'pg-app', 'pg-admin'];
+function goTo(name) {
+  // 隐藏所有页面
+  for(var i = 0; i < PAGE_IDS.length; i++) {
+    document.getElementById(PAGE_IDS[i]).style.display = 'none';
+  }
+  // 显示目标页面
+  var el = document.getElementById('pg-' + name);
+  // 登录类页面用flex居中，内容页用block
+  if(name === 'login') {
+    el.style.display = 'flex';
+    el.style.flexDirection = 'column';
+    el.style.alignItems = 'center';
+    el.style.justifyContent = 'center';
+  } else {
+    el.style.display = 'block';
+  }
+  window.scrollTo(0, 0);
+}
+
+// ===== Toast =====
 var _tid;
-function toast(msg,type){
-  var el=document.getElementById('toast');
-  el.textContent=msg;el.className=(type||'ok')+' show';
-  clearTimeout(_tid);_tid=setTimeout(function(){el.className=type||'ok';},2600);
-}
-function openMask(desk,date,cb){
-  document.getElementById('mask-sub').textContent=desk+' · '+fmtDate(date);
-  onConfirm=cb;document.getElementById('mask').className='on';
-}
-function closeMask(){document.getElementById('mask').className='';}
-function doConfirm(){if(onConfirm)onConfirm();onConfirm=null;}
-
-function show(pg){
-  var all=document.querySelectorAll('.pg');
-  for(var i=0;i<all.length;i++)all[i].className='pg';
-  document.getElementById('pg-'+pg).className='pg on';
-  window.scrollTo(0,0);
+function toast(msg, type) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = (type||'ok') + ' show';
+  clearTimeout(_tid);
+  _tid = setTimeout(function(){ el.className = type||'ok'; }, 2600);
 }
 
-document.getElementById('inp-name').oninput=function(){
-  document.getElementById('btn-login').disabled=!this.value.trim();
+// ===== 弹窗 =====
+function openMask(desk, date, cb) {
+  document.getElementById('mask-sub').textContent = desk + ' · ' + fmtDate(date);
+  onConfirm = cb;
+  document.getElementById('mask').className = 'on';
+}
+function closeMask() { document.getElementById('mask').className = ''; }
+function doConfirm() { if(onConfirm) onConfirm(); onConfirm = null; }
+
+// ===== 登录 =====
+document.getElementById('inp-name').oninput = function() {
+  document.getElementById('btn-login').disabled = !this.value.trim();
 };
-document.getElementById('inp-name').onkeydown=function(e){if(e.key==='Enter')doLogin();};
-document.getElementById('inp-pwd').onkeydown=function(e){if(e.key==='Enter')doAdminLogin();};
+document.getElementById('inp-name').onkeydown = function(e) { if(e.key==='Enter') doLogin(); };
+document.getElementById('inp-pwd').onkeydown = function(e) { if(e.key==='Enter') doAdminLogin(); };
 
-function doLogin(){
-  var n=document.getElementById('inp-name').value.trim();
-  if(!n)return;
-  uname=n;document.getElementById('hd-uname').textContent=n;
-  show('app');curTab='book';renderApp();
-}
-function doLogout(){
-  uname='';document.getElementById('inp-name').value='';
-  document.getElementById('btn-login').disabled=true;show('login');
-}
-function doAdminLogin(){
-  if(document.getElementById('inp-pwd').value!==ADMIN_PW){toast('密码错误','err');return;}
-  isAdmin=true;show('admin');renderAdmin();
-}
-function doAdminLogout(){
-  isAdmin=false;document.getElementById('inp-pwd').value='';show('login');
-}
-
-function reload(){
-  bookings=loadData().sort(function(a,b){return a.date.localeCompare(b.date);});
-  if(isAdmin)renderAdmin();else renderApp();
-}
-function doBook(desk){
-  var day=byDate(selDate);
-  if(day[desk]){toast('已被预订','err');return;}
-  var all=loadData();
-  for(var i=0;i<all.length;i++){if(all[i].date===selDate&&all[i].desk===desk){toast('刚被抢占','err');reload();return;}}
-  all.push({id:uid(),date:selDate,desk:desk,user_name:uname});
-  saveData(all);reload();toast('✅ 已预订 '+desk);
-}
-function doCancel(date,desk){
-  closeMask();
-  saveData(loadData().filter(function(b){return!(b.date===date&&b.desk===desk);}));
-  reload();toast('已取消 '+desk,'inf');
-}
-function adminCancel(date,desk){
-  closeMask();
-  saveData(loadData().filter(function(b){return!(b.date===date&&b.desk===desk);}));
-  reload();toast('管理员已取消 '+desk,'inf');
-}
-
-function renderApp(){
-  bookings=loadData().sort(function(a,b){return a.date.localeCompare(b.date);});
-  renderDates();renderDeskGrid();
-}
-function renderDates(){
-  var days=next14(),t=today(),html='';
-  for(var i=0;i<days.length;i++){
-    var d=days[i];
-    var free=TOTAL-Object.keys(byDate(d)).length;
-    var sel=d===selDate,isT=d===t;
-    var dt=new Date(d+'T00:00:00');
-    var lbl=isT?'今天':dt.toLocaleDateString('zh-CN',{weekday:'short'});
-    html+='<button class="dc '+(sel?'sel':'unsel')+'" onclick="pickDate(\''+d+'\')">'
-      +'<div class="dc-lbl">'+lbl+'</div>'
-      +'<div class="dc-num">'+dt.getDate()+'</div>'
-      +'<div class="dc-free">'+(free>0?free+'空':'满')+'</div></button>';
-  }
-  document.getElementById('date-inner').innerHTML=html;
-  var dm=byDate(selDate),bk=Object.keys(dm).length;
-  document.getElementById('bar-date').textContent=fmtDate(selDate);
-  document.getElementById('bar-free').textContent='● 空余 '+(TOTAL-bk);
-  document.getElementById('bar-taken').textContent='● 已占 '+bk;
-}
-function renderDeskGrid(){
-  var dm=byDate(selDate),html='';
-  for(var i=0;i<DESKS.length;i++){
-    var desk=DESKS[i],booker=dm[desk],booked=!!booker,mine=booker===uname;
-    var cls=mine?'mine':booked?'taken':'free';
-    var icon=mine?'🟦':booked?'🔴':'🪑';
-    var status=mine?'我预订了':booked?booker:'空闲';
-    var btn='';
-    if(!booked)btn='<button class="btn-book" onclick="doBook(\''+desk+'\')">预订</button>';
-    else if(mine)btn='<button class="btn-mycancel" onclick="openMask(\''+desk+'\',\''+selDate+'\',function(){doCancel(\''+selDate+'\',\''+desk+'\')})">取消</button>';
-    html+='<div class="dcard '+cls+'"><div class="dcard-l"><div class="dicon '+cls+'">'+icon+'</div>'
-      +'<div><div class="dname">'+desk+'</div><div class="dstatus '+cls+'">'+status+'</div></div></div>'+btn+'</div>';
-  }
-  document.getElementById('desk-grid').innerHTML=html;
-}
-function renderMine(){
-  bookings=loadData().sort(function(a,b){return a.date.localeCompare(b.date);});
-  var t=today(),mine=[],html='';
-  for(var i=0;i<bookings.length;i++){if(bookings[i].user_name===uname)mine.push(bookings[i]);}
-  var el=document.getElementById('my-list');
-  if(!mine.length){
-    el.innerHTML='<div class="empty"><div class="empty-ic">📋</div><div class="empty-tx">暂无预订记录</div><button class="btn-goto" onclick="switchTab(\'book\')">去预订工位</button></div>';
+function doLogin() {
+  var n = document.getElementById('inp-name').value.trim();
+  if(!n) return;
+  // 输入管理员密码则直接进后台
+  if(n === ADMIN_PW) {
+    document.getElementById('inp-name').value = '';
+    document.getElementById('btn-login').disabled = true;
+    isAdmin = true;
+    goTo('admin');
+    renderAdmin();
     return;
   }
-  html='<div class="blist-hd">我的预订（'+mine.length+'）</div>';
-  for(var i=0;i<mine.length;i++){
-    var b=mine[i],past=b.date<t,isT=b.date===t;
-    var badge=past?'（已过期）':isT?' · 今天':'';
-    var cb=!past?'<button class="btn-bcancel" onclick="openMask(\''+b.desk+'\',\''+b.date+'\',function(){doCancel(\''+b.date+'\',\''+b.desk+'\')})">取消</button>':'';
-    html+='<div class="bitem'+(past?' past':'')+'"><div class="bicon '+(past?'old':'act')+'">'+(past?'📁':'🪑')+'</div>'
-      +'<div style="flex:1;min-width:0;"><div class="bdesk">'+b.desk+'</div><div class="bdate">'+fmtDate(b.date)+badge+'</div></div>'+cb+'</div>';
-  }
-  el.innerHTML=html;
+  uname = n;
+  document.getElementById('hd-uname').textContent = n;
+  selDate = getToday();
+  goTo('app');
+  curTab = 'book';
+  renderApp();
 }
-function renderAdmin(){
-  bookings=loadData().sort(function(a,b){return a.date.localeCompare(b.date)||a.desk.localeCompare(b.desk);});
-  var t=today(),td=byDate(t),html='';
-  var stats=[
-    {lbl:'总预订数',v:bookings.length,c:'#7ec8ff'},
-    {lbl:'今日预订',v:Object.keys(td).length,c:'#ffb3b3'},
-    {lbl:'今日空余',v:TOTAL-Object.keys(td).length,c:'#7ee8b0'}
+function doLogout() {
+  uname = '';
+  document.getElementById('inp-name').value = '';
+  document.getElementById('btn-login').disabled = true;
+  goTo('login');
+}
+function doAdminLogin() {
+  if(document.getElementById('inp-pwd').value !== ADMIN_PW) {
+    toast('密码错误', 'err'); return;
+  }
+  isAdmin = true;
+  goTo('admin');
+  renderAdmin();
+}
+function doAdminLogout() {
+  isAdmin = false;
+  document.getElementById('inp-pwd').value = '';
+  goTo('login');
+}
+
+// ===== 数据操作 =====
+function reload() {
+  bookings = loadData().sort(function(a,b){ return a.date.localeCompare(b.date); });
+  if(isAdmin) renderAdmin(); else renderApp();
+}
+// 当前待预订的工位
+var pendingDesk = '';
+var bookMode = ''; // 'self' or 'other'
+
+function doBook(desk) {
+  var day = byDate(selDate);
+  if(day[desk]) { toast('已被预订', 'err'); return; }
+  // 打开选择弹窗
+  pendingDesk = desk;
+  bookMode = '';
+  document.getElementById('book-sheet-desk').textContent = desk;
+  document.getElementById('book-sheet-date').textContent = fmtDate(selDate);
+  document.getElementById('opt-self-name').textContent = uname;
+  // 重置状态
+  document.getElementById('opt-self').style.border = '1px solid rgba(255,255,255,.14)';
+  document.getElementById('opt-other').style.border = '1px solid rgba(255,255,255,.14)';
+  document.getElementById('inp-other-name').value = '';
+  document.getElementById('inp-other-name').className = 'book-other-input';
+  document.getElementById('btn-book-confirm').className = 'btn-book-confirm';
+  document.getElementById('book-mask').className = 'on';
+}
+
+function selectBookSelf() {
+  bookMode = 'self';
+  document.getElementById('opt-self').style.border = '1px solid rgba(126,200,255,.8)';
+  document.getElementById('opt-other').style.border = '1px solid rgba(255,255,255,.14)';
+  document.getElementById('inp-other-name').className = 'book-other-input';
+  document.getElementById('btn-book-confirm').className = 'btn-book-confirm show';
+}
+
+function selectBookOther() {
+  bookMode = 'other';
+  document.getElementById('opt-other').style.border = '1px solid rgba(126,200,255,.8)';
+  document.getElementById('opt-self').style.border = '1px solid rgba(255,255,255,.14)';
+  document.getElementById('inp-other-name').className = 'book-other-input show';
+  document.getElementById('btn-book-confirm').className = 'btn-book-confirm show';
+  setTimeout(function(){ document.getElementById('inp-other-name').focus(); }, 100);
+}
+
+function closeBookMask() {
+  document.getElementById('book-mask').className = '';
+  pendingDesk = '';
+  bookMode = '';
+}
+
+function confirmBook() {
+  if(!bookMode) { toast('请选择预订方式', 'err'); return; }
+  var targetName = uname;
+  if(bookMode === 'other') {
+    targetName = document.getElementById('inp-other-name').value.trim();
+    if(!targetName) { toast('请输入被预订人姓名', 'err'); return; }
+  }
+  // 先保存desk再关弹窗（关弹窗会清空pendingDesk）
+  var bookDesk = pendingDesk;
+  var bookDate = selDate;
+  closeBookMask();
+  // 执行预订
+  var day = byDate(bookDate);
+  if(day[bookDesk]) { toast('已被预订', 'err'); return; }
+  var all = loadData();
+  for(var i = 0; i < all.length; i++) {
+    if(all[i].date === bookDate && all[i].desk === bookDesk) { toast('刚被抢占', 'err'); reload(); return; }
+  }
+  var newEntry = {id:uid(), date:bookDate, desk:bookDesk, user_name:targetName, booked_by:uname};
+  all.push(newEntry);
+  saveData(all);
+  bookings = all.sort(function(a,b){ return a.date.localeCompare(b.date); });
+  renderDates();
+  renderDeskGrid();
+  toast('✅ 已为 ' + targetName + ' 预订 ' + bookDesk);
+}
+function doCancel(date, desk) {
+  closeMask();
+  saveData(loadData().filter(function(b){ return !(b.date===date && b.desk===desk); }));
+  reload(); toast('已取消 ' + desk, 'inf');
+}
+function adminCancel(date, desk) {
+  closeMask();
+  saveData(loadData().filter(function(b){ return !(b.date===date && b.desk===desk); }));
+  reload(); toast('管理员已取消 ' + desk, 'inf');
+}
+
+// ===== 渲染 =====
+function renderApp() {
+  bookings = loadData().sort(function(a,b){ return a.date.localeCompare(b.date); });
+  renderDates();
+  renderDeskGrid();
+}
+function renderDates() {
+  var days = next14(), t = getToday(), html = '';
+  for(var i = 0; i < days.length; i++) {
+    var d = days[i];
+    var free = TOTAL - Object.keys(byDate(d)).length;
+    var sel = d === selDate, isT = d === t;
+    var dt = new Date(d + 'T00:00:00');
+    var lbl = isT ? '今天' : dt.toLocaleDateString('zh-CN', {weekday:'short'});
+    html += '<button class="dc ' + (sel?'sel':'unsel') + '" onclick="pickDate(\'' + d + '\')">'
+      + '<div class="dc-lbl">' + lbl + '</div>'
+      + '<div class="dc-num">' + dt.getDate() + '</div>'
+      + '<div class="dc-free">' + (free>0 ? free+'空' : '满') + '</div></button>';
+  }
+  document.getElementById('date-inner').innerHTML = html;
+  var dm = byDate(selDate), bk = Object.keys(dm).length;
+  document.getElementById('bar-date').textContent = fmtDate(selDate);
+  document.getElementById('bar-free').textContent = '● 空余 ' + (TOTAL-bk);
+  document.getElementById('bar-taken').textContent = '● 已占 ' + bk;
+}
+function renderDeskGrid() {
+  var dm = byDate(selDate), html = '';
+  for(var i = 0; i < DESKS.length; i++) {
+    var desk = DESKS[i], booker = dm[desk], booked = !!booker, mine = booker === uname;
+    var cls = mine ? 'mine' : booked ? 'taken' : 'free';
+    var icon = mine ? '🟦' : booked ? '🔴' : '🪑';
+    var status = mine ? '我预订了' : booked ? '预订人：' + booker : '空闲';
+    var btn = '';
+    if(!booked) btn = '<button class="btn-book" onclick="doBook(\'' + desk + '\')">预订</button>';
+    else if(mine) btn = '<button class="btn-mycancel" onclick="openMask(\'' + desk + '\',\'' + selDate + '\',function(){doCancel(\'' + selDate + '\',\'' + desk + '\')})">取消</button>';
+    html += '<div class="dcard ' + cls + '"><div class="dcard-l"><div class="dicon ' + cls + '">' + icon + '</div>'
+      + '<div><div class="dname">' + desk + '</div><div class="dstatus ' + cls + '">' + status + '</div></div></div>' + btn + '</div>';
+  }
+  document.getElementById('desk-grid').innerHTML = html;
+}
+function renderMine() {
+  bookings = loadData().sort(function(a,b){ return a.date.localeCompare(b.date); });
+  var t = getToday(), mine = [], html = '';
+  for(var i = 0; i < bookings.length; i++) { if(bookings[i].user_name === uname) mine.push(bookings[i]); }
+  var el = document.getElementById('my-list');
+  if(!mine.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-ic">📋</div><div class="empty-tx">暂无预订记录</div><button class="btn-goto" onclick="switchTab(\'book\')">去预订工位</button></div>';
+    return;
+  }
+  html = '<div class="blist-hd">我的预订（' + mine.length + '）</div>';
+  for(var i = 0; i < mine.length; i++) {
+    var b = mine[i], past = b.date < t, isT = b.date === t;
+    var badge = past ? '（已过期）' : isT ? ' · 今天' : '';
+    var cb = !past ? '<button class="btn-bcancel" onclick="openMask(\'' + b.desk + '\',\'' + b.date + '\',function(){doCancel(\'' + b.date + '\',\'' + b.desk + '\')})">取消</button>' : '';
+    html += '<div class="bitem' + (past?' past':'') + '"><div class="bicon ' + (past?'old':'act') + '">' + (past?'📁':'🪑') + '</div>'
+      + '<div style="flex:1;min-width:0;"><div class="bdesk">' + b.desk + '</div><div class="bdate">' + fmtDate(b.date) + badge + '</div></div>' + cb + '</div>';
+  }
+  el.innerHTML = html;
+}
+function renderAdmin() {
+  bookings = loadData().sort(function(a,b){ return a.date.localeCompare(b.date)||a.desk.localeCompare(b.desk); });
+  var t = getToday(), td = byDate(t), html = '';
+  var stats = [
+    {lbl:'总预订数', v:bookings.length, c:'#7ec8ff'},
+    {lbl:'今日预订', v:Object.keys(td).length, c:'#ffb3b3'},
+    {lbl:'今日空余', v:TOTAL-Object.keys(td).length, c:'#7ee8b0'}
   ];
-  for(var i=0;i<stats.length;i++){
-    var s=stats[i];
-    html+='<div class="scard"><div class="snum" style="color:'+s.c+'">'+s.v+'</div><div class="slbl">'+s.lbl+'</div></div>';
+  for(var i = 0; i < stats.length; i++) {
+    html += '<div class="scard"><div class="snum" style="color:' + stats[i].c + '">' + stats[i].v + '</div><div class="slbl">' + stats[i].lbl + '</div></div>';
   }
-  document.getElementById('sgrid').innerHTML=html;
-  document.getElementById('abox-hd').textContent='所有预订记录（'+bookings.length+'）';
-  if(!bookings.length){document.getElementById('alist').innerHTML='<div class="aempty">暂无预订</div>';return;}
-  html='';
-  for(var i=0;i<bookings.length;i++){
-    var b=bookings[i];
-    html+='<div class="aitem"><div class="aavatar">👤</div><div style="flex:1;min-width:0;"><div class="auser">'+b.user_name+'</div><div class="ainfo">'+b.desk+' · '+fmtDate(b.date)+'</div></div>'
-      +'<button class="btn-adel" onclick="openMask(\''+b.desk+'\',\''+b.date+'\',function(){adminCancel(\''+b.date+'\',\''+b.desk+'\')})">取消</button></div>';
+  document.getElementById('sgrid').innerHTML = html;
+  document.getElementById('abox-hd').textContent = '所有预订记录（' + bookings.length + '）';
+  if(!bookings.length) { document.getElementById('alist').innerHTML = '<div class="aempty">暂无预订</div>'; return; }
+  html = '';
+  for(var i = 0; i < bookings.length; i++) {
+    var b = bookings[i];
+    html += '<div class="aitem"><div class="aavatar">👤</div><div style="flex:1;min-width:0;"><div class="auser">' + b.user_name + '</div><div class="ainfo">' + b.desk + ' · ' + fmtDate(b.date) + '</div></div>'
+      + '<button class="btn-adel" onclick="openMask(\'' + b.desk + '\',\'' + b.date + '\',function(){adminCancel(\'' + b.date + '\',\'' + b.desk + '\')})">取消</button></div>';
   }
-  document.getElementById('alist').innerHTML=html;
+  document.getElementById('alist').innerHTML = html;
 }
-function switchTab(t){
-  curTab=t;var isBook=t==='book';
-  document.getElementById('view-book').style.display=isBook?'block':'none';
-  document.getElementById('view-mine').style.display=isBook?'none':'block';
-  document.getElementById('tab-book').className='tab '+(isBook?'on':'off');
-  document.getElementById('tab-mine').className='tab '+(isBook?'off':'on');
-  if(!isBook)renderMine();
+function switchTab(t) {
+  curTab = t;
+  var isBook = t === 'book';
+  document.getElementById('view-book').style.display = isBook ? 'block' : 'none';
+  document.getElementById('view-mine').style.display = isBook ? 'none' : 'block';
+  document.getElementById('tab-book').className = 'tab ' + (isBook ? 'on' : 'off');
+  document.getElementById('tab-mine').className = 'tab ' + (isBook ? 'off' : 'on');
+  if(!isBook) renderMine();
 }
-function pickDate(d){selDate=d;renderDates();renderDeskGrid();}
+function pickDate(d) { selDate = d; renderDates(); renderDeskGrid(); }
+
+// ===== 启动：显示员工登录页 =====
+goTo('login');
 </script>
 </body>
 </html>
